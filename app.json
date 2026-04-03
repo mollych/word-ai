@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "AI精准识字测评",
+    "backgroundTextStyle":"light",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "requestTimeout": 10000,
+  "sitemapLocation": "sitemap.json"
+}

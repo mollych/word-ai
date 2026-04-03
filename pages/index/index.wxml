@@ -1,0 +1,36 @@
+<view class="container">
+  <view wx:if="{{state === 'ready'}}" class="start-box">
+    <text class="title">AI精准汉字掌握测评</text>
+    <text class="desc">科学测算识字量 · 智能匹配阅读绘本</text>
+    <button bindtap="startTest" type="primary" class="start-btn">开始测评</button>
+  </view>
+
+  <view wx:elif="{{state === 'testing'}}" class="test-box">
+    <view class="progress">进度 {{currentIndex}} / {{totalQuestions}}</view>
+    <view class="word">{{currentWord}}</view>
+    <view class="btns">
+      <button bindtap="yesBtn" size="mini" type="primary">认识</button>
+      <button bindtap="noBtn" size="mini">不认识</button>
+    </view>
+  </view>
+
+  <view wx:elif="{{state==='loading'}}">
+    <view class="loading">AI智能分析中，请稍候...</view>
+  </view>
+
+  <view wx:elif="{{state === 'result'}}" class="result-box">
+    <text class="resTit">测评完成</text>
+    <text class="num">预估识字量：{{wordNum}} 字</text>
+    <text class="lev">能力等级：{{levelName}}</text>
+    <view class="bookWrap">
+      <view class="bTit">AI定制推荐绘本</view>
+      <block wx:for="{{bookList}}" wx:key="idx">
+        <view class="bookItem">
+          <text style="font-weight:bold;">{{item.name}}</text>
+          <text class="bookDesc">{{item.desc}}</text>
+        </view>
+      </block>
+    </view>
+    <button bindtap="resetBtn" style="margin-top:30rpx;">重新测评</button>
+  </view>
+</view>
